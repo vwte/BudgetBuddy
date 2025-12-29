@@ -1,0 +1,26 @@
+<%- include('header') %>
+<h2 class="mb-4">Split Bills with Roommates</h2>
+<div class="card p-4 mb-4 bg-white shadow-sm border-0">
+    <form action="/add-bill" method="POST" class="row g-3">
+        <div class="col-md-4"><input type="text" name="title" class="form-control" placeholder="Bill Name (e.g. WiFi)"></div>
+        <div class="col-md-3"><input type="number" name="totalAmount" class="form-control" placeholder="Total Cost"></div>
+        <div class="col-md-3"><input type="number" name="peopleCount" class="form-control" placeholder="Split by how many?"></div>
+        <div class="col-md-2"><button class="btn btn-success w-100">Calculate</button></div>
+    </form>
+</div>
+<div class="row">
+    <% bills.forEach(b => { %>
+    <div class="col-md-4 mb-3">
+        <div class="card text-center border-success mb-3 h-100">
+            <div class="card-header bg-success text-white"><%= b.title %></div>
+            <div class="card-body">
+                <h5 class="card-title">Total: $<%= b.totalAmount %></h5>
+                <p class="card-text">Split between <%= b.peopleCount %> people</p>
+                <hr>
+                <h3>Each pays: <span class="text-success">$<%= b.splitAmount %></span></h3>
+            </div>
+        </div>
+    </div>
+    <% }) %>
+</div>
+</body></html>

@@ -1,0 +1,21 @@
+<%- include('header') %>
+<div class="row text-center">
+    <div class="col-md-12 mb-4">
+        <h1>Hello, <%= user %>!</h1>
+        <p class="text-muted">Welcome to your financial overview.</p>
+    </div>
+    <div class="col-md-6 offset-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Total Spent This Month</h5>
+                <h1 class="display-3 text-danger fw-bold">$<%= total %></h1>
+                <hr>
+                <div class="d-flex justify-content-center gap-2">
+                    <a href="/expenses" class="btn btn-outline-primary">Add Expense</a>
+                    <a href="/bills" class="btn btn-outline-success">Split a Bill</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body></html>

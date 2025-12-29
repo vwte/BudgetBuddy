@@ -1,0 +1,33 @@
+<%- include('header') %>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card p-4 shadow-sm border-0">
+            <h4>Add New Expense</h4>
+            <form action="/add-expense" method="POST">
+                <input type="text" name="description" class="form-control mb-2" placeholder="Description" required>
+                <input type="number" name="amount" class="form-control mb-2" placeholder="Amount" required>
+                <select name="category" class="form-control mb-3">
+                    <option>Food</option><option>Transport</option><option>Shopping</option>
+                </select>
+                <button class="btn btn-primary w-100">Save</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <table class="table table-hover bg-white shadow-sm rounded">
+            <thead class="table-light"><tr><th>Date</th><th>Desc</th><th>Category</th><th>Amount</th><th>Action</th></tr></thead>
+            <tbody>
+                <% expenses.forEach(e => { %>
+                <tr>
+                    <td><%= e.date.toDateString() %></td>
+                    <td><%= e.description %></td>
+                    <td><span class="badge bg-secondary"><%= e.category %></span></td>
+                    <td>$<%= e.amount %></td>
+                    <td><a href="/delete-expense/<%= e._id %>" class="text-danger">Delete</a></td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body></html>
